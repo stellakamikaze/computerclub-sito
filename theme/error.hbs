@@ -1,0 +1,10 @@
+{{!< default}}
+{{> "barra"}}
+
+<main class="articolo articolo--errore">
+    <header class="articolo__testa">
+        <p class="articolo__dati"><span class="tassello">{{statusCode}}</span></p>
+        <h1 class="articolo__titolo">{{#match statusCode 404}}Questa pagina non è mai uscita{{else}}Qualcosa si è inceppato{{/match}}</h1>
+        <p class="articolo__sommario"><a href="{{@site.url}}">Torna alla copertina</a></p>
+    </header>
+</main>

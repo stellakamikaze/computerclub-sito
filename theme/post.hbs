@@ -1,0 +1,44 @@
+{{!< default}}
+{{!-- Un numero: l'invito prima della sera, il resoconto dopo. --}}
+{{> "barra"}}
+
+{{#post}}
+<main class="articolo {{post_class}}">
+    <header class="articolo__testa">
+        <p class="articolo__dati">
+            <span class="tassello">{{#if primary_tag}}{{primary_tag.name}}{{else}}N.?{{/if}}</span>
+            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMMM YYYY" locale="it"}}</time>
+            {{#if reading_time}}<span>{{reading_time minute="un minuto di lettura" minutes="% minuti di lettura"}}</span>{{/if}}
+        </p>
+        <h1 class="articolo__titolo">{{title}}</h1>
+        {{#if custom_excerpt}}<p class="articolo__sommario">{{custom_excerpt}}</p>{{/if}}
+    </header>
+
+    {{#if feature_image}}
+    <figure class="articolo__tavola">
+        <img src="{{img_url feature_image size="xl"}}"
+             srcset="{{img_url feature_image size="m"}} 800w, {{img_url feature_image size="l"}} 1200w, {{img_url feature_image size="xl"}} 1800w"
+             sizes="(min-width: 75rem) 72rem, 100vw" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}la tavola del numero{{/if}}">
+        {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}</figcaption>{{/if}}
+    </figure>
+    {{/if}}
+
+    <div class="articolo__testo gh-content">
+        {{content}}
+    </div>
+
+    <aside class="articolo__cedola" aria-label="Iscriviti">
+        <h2 class="sezione">Il prossimo numero arriva per email</h2>
+        {{> "cedola" id="articolo"}}
+    </aside>
+</main>
+{{/post}}
+
+{{#get "posts" filter="id:-{{post.id}}" limit="4" include="tags" as |altri|}}
+{{#if altri}}
+<section class="numeri numeri--altri" aria-labelledby="altri-titolo">
+    <h2 id="altri-titolo" class="sezione">Altri numeri</h2>
+    <div class="numeri__muro">{{#foreach altri}}{{> "numero-card"}}{{/foreach}}</div>
+</section>
+{{/if}}
+{{/get}}

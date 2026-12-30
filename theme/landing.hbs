@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <title>Computer Club</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2f86e8">
+    <meta name="description" content="Un gruppo di auto aiuto per persone che usano i computer, una sera alla settimana a Milano. Chi siamo, che cosa facciamo e i progetti che portiamo avanti.">
+    <link rel="canonical" href="{{@site.url}}/">
+    <link rel="icon" href="{{asset "images/marchio.svg"}}" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Computer Club">
+    <meta property="og:title" content="Computer Club">
+    <meta property="og:description" content="Ci troviamo una sera alla settimana a Milano per mettere le mani su macchine e software. L'ingresso è libero.">
+    <meta property="og:url" content="{{@site.url}}/">
+    <meta property="og:image" content="{{@site.url}}{{asset "images/landing/anteprima.jpg"}}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" as="font" type="font/woff2" href="{{asset "fonts/archivo-italic.woff2"}}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{asset "fonts/archivo.woff2"}}" crossorigin>
+    <link rel="stylesheet" href="{{asset "css/landing.css"}}">
+    {{!-- Con JavaScript la pagina è una procedura a passi. Senza, o se landing.js non arriva, i testi stanno uno sotto l'altro. --}}
+    <script>document.documentElement.classList.add("js")</script>
+    {{!-- Le scene coi maghi pesano 736 KB: landing.js le chiede dopo, con la versione che Ghost dà al file (Cloudflare tiene /assets per un anno). --}}
+    <script src="{{asset "js/landing.js"}}" data-teatrino="{{asset "js/teatrino.min.js"}}" defer onerror="document.documentElement.classList.remove('js')"></script>
+    {{!-- I dati della pagina li scrive il tema: quelli di Ghost hanno ancora la descrizione inglese di fabbrica. --}}
+    {{ghost_head exclude="metadata,schema,social_data,search,card_assets,comment_counts"}}
+</head>
+<body class="{{body_class}}">
+
+{{{body}}}
+
+{{ghost_foot}}
+</body>
+</html>

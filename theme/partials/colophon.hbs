@@ -1,0 +1,17 @@
+{{!-- Il colophon in fondo a ogni pagina, come nella gerenza di una rivista: chi siamo e le regole. --}}
+<footer class="colophon">
+    <a class="colophon__marchio" href="{{@site.url}}"><img src="{{asset "images/marchio.svg"}}" alt="Computer Club, torna alla copertina" width="56" height="56"></a>
+    <div class="colophon__gerenza">
+        <p><strong>Computer Club</strong>, una sera alla settimana a Milano fra dodici e diciotto persone, su macchine e software.</p>
+        <p>Direttore responsabile: nessuno. Stampa: in proprio. Prezzo: Lire 0. Niente biglietti, niente sponsor, nessuna lista rivenduta.</p>
+        <p>Tutto quello che esce qui si può copiare e rifare, citando il club e con la stessa licenza: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" rel="license">CC BY-SA 4.0</a>.</p>
+    </div>
+    <ol class="colophon__regole" aria-label="Le regole del club">
+        <li>Chi propone non conduce</li>
+        <li>Le chiavi sono almeno due</li>
+        <li>Tutto quello che passa esce</li>
+        <li>Nessuno paga e nessuno incassa</li>
+        <li>Il livello lo detta chi sa meno</li>
+    </ol>
+    <p class="colophon__codice"><span>CC-{{date format="YYYY"}}</span> <a href="/sera/">La prossima sera</a> <a href="{{@site.url}}/iscriviti/">Iscriviti</a> <a href="{{@site.url}}/rss/">RSS</a> <a href="webcal://computerclub.stellakamikaze.org/calendario.ics">Calendario</a> <a href="{{@site.url}}/privacy/">Privacy</a></p>
+</footer>

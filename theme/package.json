@@ -1,0 +1,39 @@
+{
+    "name": "computerclub",
+    "description": "Il tema del Computer Club: ogni sera è un numero della rivista",
+    "version": "1.0.0",
+    "engines": {
+        "ghost": ">=6.0.0"
+    },
+    "license": "MIT",
+    "author": {
+        "name": "Computer Club",
+        "url": "https://computerclub.stellakamikaze.org",
+        "email": "nome@esempio.it"
+    },
+    "keywords": [
+        "ghost-theme"
+    ],
+    "config": {
+        "posts_per_page": 24,
+        "image_sizes": {
+            "s": {
+                "width": 400
+            },
+            "m": {
+                "width": 800
+            },
+            "l": {
+                "width": 1200
+            },
+            "xl": {
+                "width": 1800
+            },
+            "xxl": {
+                "width": 2400
+            }
+        },
+        "card_assets": true,
+        "custom": {}
+    }
+}

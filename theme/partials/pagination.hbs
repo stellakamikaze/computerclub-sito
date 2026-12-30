@@ -1,0 +1,8 @@
+{{!-- Sfoglia i numeri: sostituisce la paginazione inglese di Ghost. --}}
+{{#if pages}}{{#match pages ">" 1}}
+<nav class="pagination" aria-label="Sfoglia i numeri">
+    {{#if prev}}<a href="{{page_url prev}}">Numeri più recenti</a>{{/if}}
+    <span>pagina {{page}} di {{pages}}</span>
+    {{#if next}}<a href="{{page_url next}}">Numeri più vecchi</a>{{/if}}
+</nav>
+{{/match}}{{/if}}

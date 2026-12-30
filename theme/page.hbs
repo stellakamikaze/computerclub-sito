@@ -1,0 +1,16 @@
+{{!< default}}
+{{> "barra"}}
+
+{{#post}}
+<main class="articolo articolo--pagina {{post_class}}">
+    {{#match @page.show_title_and_feature_image}}
+    <header class="articolo__testa">
+        <h1 class="articolo__titolo">{{title}}</h1>
+        {{#if custom_excerpt}}<p class="articolo__sommario">{{custom_excerpt}}</p>{{/if}}
+    </header>
+    {{/match}}
+    <div class="articolo__testo gh-content">
+        {{content}}
+    </div>
+</main>
+{{/post}}

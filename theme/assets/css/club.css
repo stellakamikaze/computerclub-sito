@@ -1,0 +1,339 @@
+/* Computer Club — la rivista di chi viene la sera: numeri, pagine, /iscriviti e /sera.
+   La home ha il suo foglio, landing.css (29/12/2026).
+   Un mondo solo: carta patinata, testata a contorno blu su nero, strilli rossi, tavole dipinte.
+   Archivo larga e corsiva per testata e strilli, Archivo per leggere, Departure Mono per dati e codici. */
+
+@font-face {
+    font-family: "Archivo";
+    src: url("../fonts/archivo.woff2") format("woff2");
+    font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: "Archivo";
+    src: url("../fonts/archivo-italic.woff2") format("woff2");
+    font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; font-display: swap;
+}
+@font-face {
+    font-family: "Departure Mono";
+    src: url("../fonts/departure-mono.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+
+:root {
+    --carta: #fbfaf6;
+    --carta-2: #f1eee5;
+    --nero: #121212;
+    --inchiostro: #23211d;
+    --inchiostro-2: #5c574d;
+    --blu: #2f86e8;
+    --blu-scuro: #1a5fb4;
+    --rosso: #e2262b;
+    --rosso-scuro: #b3161b;
+    --filetto: #d9d4c7;
+
+    /* i font di Ghost (Design > Typography) vincono solo se qualcuno li sceglie dall'admin */
+    --largo: var(--gh-font-body, "Archivo"), "Arial", sans-serif;
+    --titoli: var(--gh-font-heading, "Archivo"), "Arial", sans-serif;
+    --dati: "Departure Mono", ui-monospace, "Consolas", monospace;
+
+    --margine: clamp(1rem, 3.2vw, 2.5rem);
+    --misura: 68ch;
+    color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--inchiostro-2) var(--carta-2); }
+body {
+    margin: 0; background: var(--carta); color: var(--inchiostro);
+    font: 400 1.0625rem/1.6 var(--largo); font-stretch: 100%;
+    text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .18em; }
+::selection { background: var(--rosso); color: #fff; }
+:focus-visible { outline: 3px solid var(--blu); outline-offset: 3px; }
+input, textarea, button { font: inherit; color: inherit; }
+/* hidden vince sempre: senza, un display:flex di classe tiene in vista un modulo che deve sparire */
+[hidden] { display: none !important; }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.trappola { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ── i pezzi che ritornano ─────────────────────────────────────────── */
+
+.tassello {
+    display: inline-block; background: var(--rosso); color: #fff;
+    font: 800 1.05rem/1 var(--titoli); font-stretch: 112%; letter-spacing: .01em;
+    padding: .38em .55em .32em; white-space: nowrap;
+}
+
+.sezione {
+    margin: 0 0 1.4rem; font: italic 900 clamp(1.9rem, 4.2vw, 3rem)/.98 var(--titoli);
+    font-stretch: 125%; letter-spacing: -.015em; color: var(--rosso); text-wrap: balance;
+}
+.sezione label { cursor: text; }
+
+.campo {
+    width: 100%; background: #fff; border: 2px solid var(--nero); border-radius: 0;
+    padding: .78rem .9rem; font-size: max(16px, 1.05rem); caret-color: var(--rosso);
+    transition: box-shadow .2s cubic-bezier(.2, .8, .3, 1);
+}
+.campo::placeholder { color: #8b8578; opacity: 1; }
+.campo:focus { outline: 0; box-shadow: 0 0 0 4px rgba(47, 134, 232, .35); }
+textarea.campo { min-height: 8.5rem; resize: vertical; display: block; }
+
+.tasto {
+    cursor: pointer; border: 2px solid var(--rosso); background: var(--rosso); color: #fff;
+    font: italic 900 1.15rem/1 var(--titoli); font-stretch: 118%; letter-spacing: .01em;
+    padding: .9rem 1.4rem .82rem; border-radius: 0;
+    transition: background-color .15s, border-color .15s, transform .15s cubic-bezier(.2, .8, .3, 1);
+}
+.tasto:hover { background: var(--rosso-scuro); border-color: var(--rosso-scuro); }
+.tasto:active { transform: translateY(1px); }
+.tasto--sottile { background: transparent; color: var(--inchiostro); border-color: var(--nero); }
+.tasto--sottile:hover { background: var(--nero); color: #fff; border-color: var(--nero); }
+
+.esito { margin: 0 0 1rem; padding: .75rem .9rem; font-size: .98rem; border: 2px solid currentColor; }
+.esito--ok { color: var(--blu-scuro); background: rgba(47, 134, 232, .07); }
+.esito--no { color: var(--rosso-scuro); background: rgba(226, 38, 43, .06); }
+
+/* ── la cedola ─────────────────────────────────────────────────────── */
+
+.cedola {
+    position: relative; background: #fff; border: 2px dashed var(--nero); padding: 1.15rem 1.15rem 1rem;
+}
+.cedola__forbici {
+    position: absolute; top: -.8rem; left: 1.2rem; width: 1.5rem; height: 1.5rem; background: var(--carta);
+    fill: none; stroke: var(--nero); stroke-width: 1.8; stroke-linecap: round; padding: 0 .15rem;
+}
+.cedola__etichetta { display: block; font: .8rem/1 var(--dati); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 .55rem; }
+.cedola__riga { display: flex; gap: 0; }
+.cedola__campo {
+    flex: 1 1 auto; min-width: 0; border: 2px solid var(--nero); border-right: 0; background: var(--carta);
+    padding: .82rem .9rem; font-size: max(16px, 1.1rem); border-radius: 0; caret-color: var(--rosso);
+}
+.cedola__campo::placeholder { color: #8b8578; opacity: 1; }
+.cedola__campo:focus { outline: 0; background: #fff; }
+.cedola__riga:focus-within { box-shadow: 0 0 0 4px rgba(47, 134, 232, .35); }
+.cedola .cedola__tasto {
+    flex: none; cursor: pointer; border: 2px solid var(--rosso); background: var(--rosso); color: #fff;
+    font: italic 900 1.2rem/1 var(--titoli); font-stretch: 118%; padding: 0 1.3rem; border-radius: 0;
+    transition: background-color .15s;
+}
+.cedola .cedola__tasto:hover { background: var(--rosso-scuro); border-color: var(--rosso-scuro); }
+.cedola__attesa, .cedola__esito { display: none; }
+.cedola__nota { margin: .7rem 0 0; font-size: .9rem; line-height: 1.45; color: var(--inchiostro-2); text-wrap: pretty; }
+.cedola__esito { margin: .7rem 0 0; font-weight: 600; }
+.cedola__esito--ok { color: var(--blu-scuro); }
+.cedola__esito--no { color: var(--rosso-scuro); }
+.cedola.loading .cedola__testo { display: none; }
+.cedola.loading .cedola__attesa { display: inline; }
+.cedola.success .cedola__riga, .cedola.success .cedola__nota, .cedola.success .cedola__etichetta { display: none; }
+.cedola.success .cedola__esito--ok { display: block; font-size: 1.1rem; }
+.cedola.error .cedola__esito--no { display: block; }
+.cedola--grande { padding: 1.6rem 1.5rem 1.4rem; }
+.cedola--grande .cedola__campo { font-size: 1.25rem; padding: 1rem 1.1rem; }
+.cedola--grande .cedola__tasto { font-size: 1.45rem; padding: 0 1.6rem; }
+
+/* ── il fascicolo: i pezzi in colonna ──────────────────────────────── */
+
+.fascicolo { padding: clamp(3.5rem, 9vh, 6rem) var(--margine) 0; display: grid; gap: clamp(4rem, 11vh, 7rem); max-width: 90rem; margin: 0 auto; }
+
+/* la prossima sera: il biglietto è l'unico riquadro nero della pagina, come la testata */
+.sera { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1rem 3rem; align-items: start; scroll-margin-top: 1rem; }
+.sera > .sezione { grid-column: 1; }
+.sera__biglietto { grid-column: 2; grid-row: 1 / span 2; }
+.sera__agenda a { margin-right: .7rem; white-space: nowrap; }
+.sera__biglietto { background: var(--nero); color: #f4f1ea; padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 1.2rem; }
+.sera__quando { margin: 0; font: italic 900 clamp(2.4rem, 5.2vw, 4.4rem)/.92 var(--titoli); font-stretch: 125%; letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 2px var(--blu); paint-order: stroke; text-wrap: balance; }
+@supports not (-webkit-text-stroke: 1px black) { .sera__quando { color: var(--blu); } }
+.sera__orario { margin: 1rem 0 0; font: 1.05rem/1.4 var(--dati); text-transform: uppercase; letter-spacing: .04em; }
+.sera__fra { color: #ff6a6e; }
+.sera__dove, .sera__nota { margin: .35rem 0 0; color: #d6d1c6; max-width: 52ch; }
+.sera__nota b { color: #fff; font-weight: 700; }
+.sera__chi { margin-top: 1.6rem; padding-top: 1.3rem; border-top: 2px dashed #4a4741; }
+.sera__conta { margin: 0 0 1rem; color: #d6d1c6; text-wrap: pretty; }
+.sera__form { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.sera__form .campo { flex: 1 1 13rem; width: auto; background: #1d1c1a; color: #fff; border-color: #6d685e; }
+.sera__form .campo::placeholder { color: #a39d90; }
+.sera .tasto--sottile { color: #f4f1ea; border-color: #8a8478; }
+.sera .tasto--sottile:hover { background: #f4f1ea; color: var(--nero); }
+.sera__tu { margin: 0; flex: 1 1 auto; }
+.sera__agenda { margin: 1.4rem 0 0; font-size: .95rem; color: #bdb7aa; }
+.sera__agenda a { color: #fff; }
+.sera .esito--ok { color: #9cc8ff; background: rgba(47, 134, 232, .14); }
+.sera .esito--no { color: #ff9a9d; background: rgba(226, 38, 43, .16); }
+.sera :focus-visible { outline-color: #9cc8ff; }
+.sera__form--invito .campo { flex-basis: 11rem; }
+.sera__privacy { margin: .8rem 0 0; color: #bdb7aa; font-size: .88rem; max-width: 52ch; text-wrap: pretty; }
+.sera__condividi { margin-top: .5rem; }
+.sera__condividi a { white-space: normal; }
+.intero { white-space: nowrap; }
+.sera__chiedi { margin: 0 0 .9rem; color: #f4f1ea; font-weight: 600; max-width: 52ch; text-wrap: pretty; }
+.sera__dopo { margin: 1.4rem 0 0; font-size: .95rem; color: #bdb7aa; }
+.sera__nota a { color: #9cc8ff; }
+/* le sere già fatte, sotto il biglietto della pagina di una sera */
+.finora { margin-top: clamp(2.5rem, 7vw, 4rem); }
+.finora__elenco { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--nero); }
+.finora__elenco li { padding: 1.1rem 0 1.2rem; border-bottom: 1px solid var(--filetto); }
+.finora__quando { margin: 0; font: 1rem/1.4 var(--dati); text-transform: uppercase; letter-spacing: .04em; color: var(--rosso-scuro); }
+.finora__nota { margin: .45rem 0 0; max-width: 60ch; text-wrap: pretty; }
+.finora__nota a { color: var(--blu-scuro); }
+/* chi c'è: premi Sì sull'invito, o la copia con un clic */
+.sera__subito + .sera__form { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 2px dashed #4a4741; }
+.sera__subito-testo { margin: 0; color: #d6d1c6; max-width: 52ch; text-wrap: pretty; }
+.sera__subito-testo b { color: #fff; }
+.sera__subito-tasti { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1rem 0 .7rem; }
+.sera__subito-tasti .tasto { display: inline-block; text-decoration: none; }
+.sera__subito-nota { margin: 0; color: #bdb7aa; font-size: .88rem; }
+.sera__dopo a { color: #fff; }
+
+/* la pagina di una sera (/sera/<id>, servita dal worker): il biglietto da solo, in colonna */
+.sera--sola { display: block; max-width: 46rem; margin: 0 auto; padding: clamp(1rem, 4vw, 2.5rem) var(--margine) clamp(3rem, 8vw, 5rem); }
+.sera--sola > .sezione { margin-bottom: 1.2rem; }
+
+/* il muro dei numeri: le copertine in fila, come in edicola */
+.numeri__muro { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 2.4rem 1.6rem; }
+.numero__link { display: grid; gap: .6rem; text-decoration: none; }
+.numero__tavola { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--carta-2); box-shadow: 0 .9rem 1.6rem -1rem rgba(18, 18, 18, .6); transition: transform .35s cubic-bezier(.2, .8, .3, 1), box-shadow .35s; }
+.numero__tavola > img { width: 100%; height: 100%; object-fit: cover; }
+.numero__testata { position: absolute; left: 6%; top: 5%; width: 62%; background: var(--nero); border-radius: .6rem; padding: .25rem .35rem; }
+.numero__tassello { position: absolute; left: 6%; bottom: 5%; }
+.numero__link:hover .numero__tavola { transform: translateY(-.35rem) rotate(-.6deg); box-shadow: 0 1.6rem 2.2rem -1.2rem rgba(18, 18, 18, .6); }
+.numero__data { font: .8rem/1.2 var(--dati); text-transform: uppercase; letter-spacing: .04em; color: var(--inchiostro-2); }
+.numero__titolo { margin: 0; font: italic 900 1.4rem/1.02 var(--titoli); font-stretch: 112%; color: var(--rosso); text-wrap: balance; }
+.numero__link:hover .numero__titolo { text-decoration: underline; text-decoration-thickness: .06em; }
+.pagination { display: flex; gap: 1.2rem; align-items: center; margin-top: 2.4rem; font: .9rem var(--dati); text-transform: uppercase; }
+
+/* le domande */
+.domande { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.domanda { scroll-margin-top: 1rem; }
+.domanda--piccola .sezione { font-size: clamp(1.5rem, 2.8vw, 2rem); color: var(--inchiostro); }
+.domanda--piccola textarea.campo { min-height: 5.5rem; }
+.domanda__etichetta { display: block; margin: 1.2rem 0 .4rem; font: .8rem/1 var(--dati); text-transform: uppercase; letter-spacing: .06em; }
+.domanda__piede { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.3rem; margin-top: 1.2rem; }
+.domanda__piede small { color: var(--inchiostro-2); font-size: .88rem; }
+
+/* il deposito: le proposte come piccoli annunci, i punti come caselle da riempire */
+.deposito { scroll-margin-top: 1rem; }
+.deposito__come { margin: 0 0 2rem; max-width: var(--misura); color: var(--inchiostro-2); text-wrap: pretty; }
+.deposito__corpo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.deposito__stato, .deposito__esito { margin: 0 0 .9rem; font: .85rem/1.45 var(--dati); text-transform: uppercase; letter-spacing: .04em; }
+.deposito__esito { color: var(--blu-scuro); }
+.deposito__proposte { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--nero); }
+.deposito__vuoto { margin: 1.2rem 0 0; color: var(--inchiostro-2); }
+.voce-deposito { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem 1.4rem; align-items: start; padding: 1.15rem 0 1.25rem; border-bottom: 1px solid var(--filetto); }
+.voce-deposito__testo p { margin: 0; }
+.voce-deposito__cosa { font: italic 900 clamp(1.25rem, 2.1vw, 1.6rem)/1.08 var(--titoli); font-stretch: 112%; text-wrap: balance; overflow-wrap: anywhere; }
+.voce-deposito__progetto { font-size: .72rem; font-style: normal; vertical-align: .2em; margin-left: .2rem; }
+.voce-deposito__perche { margin-top: .45rem !important; color: var(--inchiostro-2); max-width: 60ch; text-wrap: pretty; overflow-wrap: anywhere; }
+.voce-deposito__porto { margin-top: .45rem !important; max-width: 60ch; overflow-wrap: anywhere; }
+.voce-deposito__etichetta, .voce-deposito__chi { font: .78rem/1.4 var(--dati); text-transform: uppercase; letter-spacing: .05em; }
+.voce-deposito__etichetta { color: var(--rosso-scuro); }
+.voce-deposito__chi { margin-top: .5rem !important; color: var(--inchiostro-2); }
+.voce-deposito__punti { display: flex; align-items: center; gap: .55rem; padding-top: .1rem; }
+.voce-deposito__voto { margin: 0; }
+.voce-deposito__tasto {
+    width: 2.6rem; height: 2.6rem; display: grid; place-items: center; padding: 0; cursor: pointer;
+    font: 800 1.35rem/1 var(--titoli); color: var(--inchiostro); background: var(--carta); border: 2px solid var(--nero);
+    transition: background-color .15s, color .15s, transform .15s cubic-bezier(.2, .8, .3, 1);
+}
+.voce-deposito__tasto:hover:not(:disabled) { background: var(--rosso); border-color: var(--rosso); color: #fff; }
+.voce-deposito__tasto:active:not(:disabled) { transform: translateY(1px); }
+.voce-deposito__tasto:disabled { cursor: not-allowed; color: #a39d90; border-color: var(--filetto); }
+.voce-deposito__segni { display: flex; gap: .3rem; }
+.voce-deposito__segno { width: .95rem; height: .95rem; border: 2px solid var(--nero); background: var(--carta); }
+.voce-deposito__segno--pieno { background: var(--rosso); border-color: var(--rosso); }
+.proposta { padding: 1.4rem 1.4rem 1.6rem; border: 2px dashed var(--nero); background: var(--carta); }
+.proposta__titolo { margin: 0 0 .4rem; font: italic 900 clamp(1.4rem, 2.4vw, 1.8rem)/1 var(--titoli); font-stretch: 118%; color: var(--rosso); }
+.proposta .campo { width: 100%; }
+.proposta__breve { min-height: 4.6rem; }
+.proposta__spunta { display: flex; gap: .6rem; align-items: flex-start; margin: 1rem 0 0; font-size: .95rem; cursor: pointer; }
+.proposta__spunta input { margin: .25rem 0 0; accent-color: var(--rosso); width: 1.05rem; height: 1.05rem; }
+.domande--sola { grid-template-columns: minmax(0, 40rem); }
+
+/* le schede segnalibro di Ghost, per «I link della sera» in fondo ai resoconti */
+.kg-bookmark-card { margin: 1.6rem 0; }
+.kg-bookmark-container { display: grid; grid-template-columns: minmax(0, 1fr) auto; border: 2px solid var(--nero); color: inherit; text-decoration: none; background: var(--carta); transition: background-color .15s; }
+.kg-bookmark-container:hover { background: var(--carta-2); }
+.kg-bookmark-content { padding: 1rem 1.1rem; display: grid; gap: .35rem; min-width: 0; }
+.kg-bookmark-title { font: italic 800 1.1rem/1.2 var(--titoli); font-stretch: 110%; }
+.kg-bookmark-description { color: var(--inchiostro-2); font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kg-bookmark-metadata { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; font: .75rem/1.3 var(--dati); text-transform: uppercase; letter-spacing: .04em; color: var(--inchiostro-2); overflow-wrap: anywhere; }
+.kg-bookmark-icon { width: 1rem; height: 1rem; }
+.kg-bookmark-thumbnail { width: 9rem; position: relative; }
+.kg-bookmark-thumbnail img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ── il colophon ───────────────────────────────────────────────────── */
+
+.colophon {
+    margin-top: clamp(4rem, 11vh, 7rem); border-top: 2px solid var(--nero);
+    padding: 2rem var(--margine) 2.4rem; display: grid; grid-template-columns: auto minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.2rem 2.4rem;
+    font-size: .93rem; color: var(--inchiostro-2); max-width: 90rem; margin-inline: auto;
+}
+.colophon__marchio img { width: 3.5rem; height: 3.5rem; }
+.colophon__gerenza p { margin: 0 0 .5rem; max-width: 56ch; }
+.colophon__gerenza strong { color: var(--inchiostro); }
+.colophon__regole { margin: 0; padding-left: 1.3rem; font: .82rem/1.65 var(--dati); text-transform: uppercase; letter-spacing: .03em; }
+.colophon__codice { grid-column: 2 / -1; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font: .82rem var(--dati); text-transform: uppercase; letter-spacing: .04em; }
+.colophon__codice span { color: var(--inchiostro); }
+
+/* ── le pagine interne ─────────────────────────────────────────────── */
+
+.barra { display: flex; justify-content: space-between; align-items: center; padding: 1rem var(--margine); gap: 1rem; }
+.barra__testata { display: block; width: clamp(9rem, 18vw, 13rem); background: var(--nero); border-radius: .8rem; padding: .35rem .55rem; }
+.barra__iscriviti { font: italic 900 1.15rem/1 var(--titoli); font-stretch: 118%; color: var(--rosso); }
+
+.articolo { max-width: 72rem; margin: 0 auto; padding: clamp(1.5rem, 5vh, 3rem) var(--margine) 0; }
+.articolo__testa { max-width: 56rem; }
+.articolo__dati { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0 0 1.2rem; font: .85rem/1 var(--dati); text-transform: uppercase; letter-spacing: .04em; color: var(--inchiostro-2); }
+.articolo__titolo { margin: 0; font: italic 900 clamp(2.5rem, 6.2vw, 5.2rem)/.94 var(--titoli); font-stretch: 118%; letter-spacing: -.02em; color: var(--rosso); text-wrap: balance; }
+.articolo__sommario { margin: 1.2rem 0 0; font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.4; max-width: 46ch; text-wrap: pretty; }
+.articolo__tavola { margin: clamp(2rem, 5vh, 3rem) 0 0; }
+.articolo__tavola img { width: 100%; }
+.articolo__tavola figcaption { margin-top: .6rem; font: .8rem/1.4 var(--dati); color: var(--inchiostro-2); }
+.articolo__cedola { max-width: var(--misura); margin: clamp(3rem, 8vh, 5rem) auto 0; }
+.articolo--errore { min-height: 50vh; }
+.numeri--altri { max-width: 90rem; margin: clamp(4rem, 10vh, 6rem) auto 0; padding: 0 var(--margine); }
+
+/* il testo di un numero, dall'editor di Ghost */
+.gh-content { max-width: var(--misura); margin: clamp(2rem, 5vh, 3rem) auto 0; font-size: 1.15rem; line-height: 1.65; }
+.gh-content > * + * { margin-top: 1.15em; margin-bottom: 0; }
+.gh-content h2, .gh-content h3 { font: italic 900 1.9rem/1.02 var(--titoli); font-stretch: 118%; color: var(--rosso); margin-top: 2.2em; text-wrap: balance; }
+.gh-content h3 { font-size: 1.45rem; color: var(--inchiostro); }
+.gh-content a { color: var(--blu-scuro); }
+.gh-content blockquote { margin-left: 0; padding-left: 1.2rem; border-left: 1px solid var(--nero); font-style: italic; }
+.gh-content code, .gh-content pre { font-family: var(--dati); font-size: .92em; }
+.gh-content pre { background: var(--nero); color: #f4f1ea; padding: 1.1rem 1.2rem; overflow-x: auto; border-radius: .6rem; }
+.gh-content figure { margin-left: 0; margin-right: 0; }
+.gh-content figcaption { font: .8rem/1.4 var(--dati); color: var(--inchiostro-2); margin-top: .5rem; }
+.gh-content hr { border: 0; border-top: 2px dashed var(--nero); margin: 2.4em 0; }
+.kg-width-wide { max-width: min(64rem, calc(100vw - 2 * var(--margine))); margin-left: 50%; transform: translateX(-50%); width: 100vw; }
+.kg-width-full { max-width: none; width: 100vw; margin-left: 50%; transform: translateX(-50%); }
+.kg-width-wide img, .kg-width-full img { width: 100%; }
+
+/* /iscriviti: la destinazione della Story */
+.iscriviti { max-width: 44rem; margin: 0 auto; padding: clamp(1.5rem, 6vh, 4rem) var(--margine) 0; display: grid; gap: 1.6rem; }
+.iscriviti__testata { display: block; background: var(--nero); border-radius: 1.4rem; padding: 1rem 1.2rem; }
+.iscriviti__strillo { margin: .4rem 0 0; font: italic 900 clamp(2.3rem, 7vw, 3.9rem)/.95 var(--titoli); font-stretch: 115%; letter-spacing: -.015em; color: var(--rosso); text-wrap: balance; }
+.iscriviti__sommario { margin: 0; font-size: 1.2rem; line-height: 1.45; text-wrap: pretty; }
+.iscriviti__testo { margin: 0; }
+
+/* ── telefono ──────────────────────────────────────────────────────── */
+
+@media (max-width: 60rem) {
+    .sera, .domande, .deposito__corpo { grid-template-columns: 1fr; }
+    .kg-bookmark-thumbnail { display: none; }
+    .sera__biglietto { grid-column: 1; grid-row: auto; }
+    .colophon { grid-template-columns: 1fr; }
+    .colophon__codice { grid-column: 1; }
+}
+@media (max-width: 26rem) {
+    .cedola__riga { flex-direction: column; }
+    .cedola__riga .cedola__campo { border-right: 2px solid var(--nero); border-bottom: 0; }
+    .cedola .cedola__tasto { padding: .9rem 1rem; }
+    .voce-deposito { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}

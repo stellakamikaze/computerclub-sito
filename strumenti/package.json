@@ -1,0 +1,12 @@
+{
+  "name": "computerclub-strumenti",
+  "private": true,
+  "description": "Attrezzi del tema: anteprima senza Ghost (handlebars), gscan, foto e i pacchetti che servono alle scene dei maghi (three, esbuild)",
+  "type": "module",
+  "devDependencies": {
+    "gscan": "^4",
+    "handlebars": "4.7.8",
+    "esbuild": "0.24.0",
+    "three": "0.169.0"
+  }
+}

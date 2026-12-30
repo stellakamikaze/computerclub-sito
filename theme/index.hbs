@@ -1,0 +1,13 @@
+{{!< default}}
+{{!-- L'archivio: le pagine dopo la prima, i tag e gli autori. Solo il muro delle copertine. --}}
+{{> "barra"}}
+
+<main class="fascicolo">
+    <section class="numeri" aria-labelledby="numeri-titolo">
+        <h1 id="numeri-titolo" class="sezione">{{#is "tag"}}{{tag.name}}{{else}}I numeri{{/is}}</h1>
+        <div class="numeri__muro">
+            {{#foreach posts}}{{> "numero-card"}}{{/foreach}}
+        </div>
+        {{pagination}}
+    </section>
+</main>

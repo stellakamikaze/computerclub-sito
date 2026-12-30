@@ -1,0 +1,74 @@
+{{!< landing}}
+{{!-- La home è una procedura guidata in nove passi: apertura, chi siamo, che cosa facciamo, cinque progetti, mailing list.
+     Il palcoscenico resta fermo e lo scorrimento passa da un passo all'altro (landing.js). Sotto c'è la scrivania: temi, numeri, regole, colophon.
+     La prossima sera, "Ci sarò" e il deposito stanno su /sera/ (worker). Le scene hanno i sorgenti in landing/. --}}
+
+<main>
+<section class="procedura" style="--passi: 9" aria-label="Installazione del Computer Club"><div class="palcoscenico">
+  {{!-- Le pose ferme: si vedono finché le scene non arrivano, e restano sul telefono finché nessuno tocca, con "moto ridotto" e senza WebGL. --}}
+  <picture class="posa qui"><source media="(max-width: 560px)" srcset="{{asset "images/landing/dietro-telefono.webp"}}"><source media="(max-width: 900px)" srcset="{{asset "images/landing/dietro-tavoletta.webp"}}"><img src="{{asset "images/landing/dietro.webp"}}" alt="" fetchpriority="high"></picture>
+  <picture class="posa"><source media="(max-width: 900px)" srcset="{{asset "images/landing/soli-telefono.webp"}}"><img src="{{asset "images/landing/soli.webp"}}" alt="" loading="lazy"></picture>
+  <picture class="posa"><source media="(max-width: 900px)" srcset="{{asset "images/landing/banco-telefono.webp"}}"><img src="{{asset "images/landing/banco.webp"}}" alt="" loading="lazy"></picture>
+  <picture class="posa"><source media="(max-width: 900px)" srcset="{{asset "images/landing/sbobina-telefono.webp"}}"><img src="{{asset "images/landing/sbobina.webp"}}" alt="" loading="lazy"></picture>
+  <picture class="posa"><source media="(max-width: 900px)" srcset="{{asset "images/landing/arturo-telefono.webp"}}"><img src="{{asset "images/landing/arturo.webp"}}" alt="" loading="lazy"></picture>
+  <picture class="posa"><source media="(max-width: 900px)" srcset="{{asset "images/landing/volta-telefono.webp"}}"><img src="{{asset "images/landing/volta.webp"}}" alt="" loading="lazy"></picture>
+  <picture class="posa"><source media="(max-width: 900px)" srcset="{{asset "images/landing/celestiale-telefono.webp"}}"><img src="{{asset "images/landing/celestiale.webp"}}" alt="" loading="lazy"></picture>
+  <picture class="posa"><source media="(max-width: 900px)" srcset="{{asset "images/landing/parterre-telefono.webp"}}"><img src="{{asset "images/landing/parterre.webp"}}" alt="" loading="lazy"></picture>
+  <picture class="posa"><source media="(max-width: 900px)" srcset="{{asset "images/landing/posta-telefono.webp"}}"><img src="{{asset "images/landing/posta.webp"}}" alt="" loading="lazy"></picture>
+  <canvas data-scena="dietro" aria-hidden="true"></canvas><canvas data-scena="soli" aria-hidden="true"></canvas><canvas data-scena="banco" aria-hidden="true"></canvas><canvas data-scena="sbobina" aria-hidden="true"></canvas><canvas data-scena="arturo" aria-hidden="true"></canvas><canvas data-scena="volta" aria-hidden="true"></canvas><canvas data-scena="celestiale" aria-hidden="true"></canvas><canvas data-scena="parterre" aria-hidden="true"></canvas><canvas data-scena="posta" aria-hidden="true"></canvas>
+  <p class="grido nome" data-passo="3" aria-hidden="true">Sbobina</p><p class="grido nome" data-passo="4" aria-hidden="true">Arturo</p><p class="grido nome" data-passo="5" aria-hidden="true">Volta</p><p class="grido nome" data-passo="6" aria-hidden="true">Celestiale</p><p class="grido nome" data-passo="7" aria-hidden="true">Parterre</p>
+  <div class="fin guida apre" data-finestra role="group" aria-labelledby="titolo">
+    <div class="barra"><span id="titolo">Installazione del Computer Club</span><button class="croce" type="button" data-annulla aria-label="Annulla"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg></button></div>
+    <div class="passo qui"><h1 tabindex="-1">Computer Club</h1>
+      <p class="detto">Ci troviamo una sera alla settimana a Milano, fra dodici e diciotto persone, per mettere le mani su macchine e software. L'ingresso è libero e il livello lo detta chi sa meno.</p>
+      <p class="chiede" id="chiede">Che installazione vuoi?</p>
+      <div class="scelte" role="radiogroup" aria-labelledby="chiede">
+        <label><input type="radio" name="tipo" value="1" checked><span><b>Completa.</b> Chi siamo, che cosa facciamo e i nostri progetti</span></label>
+        <label><input type="radio" name="tipo" value="3"><span><b>Personalizzata.</b> Portami subito ai progetti</span></label>
+        <label><input type="radio" name="tipo" value="8"><span><b>Minima.</b> Mandatemi solo le email del club</span></label>
+      </div></div>
+    <div class="passo"><h2 tabindex="-1">Chi siamo</h2>
+      <p class="detto">Un gruppo di auto aiuto per persone che usano i computer.</p>
+      <p class="detto">Un'intelligenza artificiale ti risponde anche alle tre di notte e di solito ti dà ragione, quindi restare in casa a parlare con lei viene facile. Impari a fare cose che un anno fa non sapevi nemmeno chiedere, però le vedi solo tu.</p>
+      <p class="detto">Il club l'abbiamo messo in piedi per uscire di casa: chi ha fatto una cosa strana col suo computer la mostra agli altri, che ci mettono le mani e ogni tanto la rompono.</p></div>
+    <div class="passo"><h2 tabindex="-1">Che cosa facciamo</h2><ul class="momenti">
+      <li><b>Cinque minuti a testa</b> Chi vuole racconta una cosa che ha trovato, un lavoro che sta facendo o un problema che non riesce a risolvere.</li>
+      <li><b>Il banco <span class="mono">un'ora</span></b> Chi ha un problema lo mette sul tavolo, e chi ne sa qualcosa gli si siede accanto.</li>
+      <li><b>La coda <span class="mono">mezz'ora</span></b> Non ha un programma, però c'è da bere. Le due o tre idee migliori della sera di solito arrivano qui.</li></ul>
+      <p class="detto">Intanto portiamo avanti dei progetti, e nella schermata dopo puoi vederli al lavoro.</p></div>
+    <div class="passo" data-progetto="sbobina"><h3>Sbobina</h3><p>Trascrive un audio o un video e ti manda il testo completo per email, in Word. È gratis: il lavoro lo fa un nostro computer, che cancella la registrazione dopo averti spedito il testo.</p><p>L'accesso si chiede dal sito, e le richieste vengono approvate una per una.</p><div class="apri"><a class="tasto" href="https://sbobina.stellakamikaze.org">Apri Sbobina</a><a href="https://github.com/stellakamikaze/sbobina-aperta">Il codice</a></div></div>
+    <div class="passo" data-progetto="arturo"><h3>Arturo</h3><p>Claude Code è un'intelligenza artificiale a cui chiedi a parole di fare un lavoro sul tuo computer. Arturo la mette in italiano, per chi non ha mai aperto un terminale, e ogni mattina la fa ripartire da dove eri rimasto.</p><p>Alla seconda sera del club l'abbiamo installato insieme.</p><div class="apri"><a class="tasto" href="https://arturo.stellakamikaze.org">Installa Arturo</a><a href="https://github.com/stellakamikaze/arturo">Il codice</a></div></div>
+    <div class="passo" data-progetto="volta"><h3>Volta</h3><p>Mostra in una finestra sola le sessioni di Claude Code aperte sui tuoi Mac, divise per progetto, e mette in cima quelle che aspettano una tua risposta.</p><p>Serve quando ne hai aperte così tante che non sai più quale si è fermata.</p><div class="apri"><a class="tasto" href="https://volta.stellakamikaze.org">Installa Volta</a><a href="https://github.com/stellakamikaze/volta">Il codice</a></div></div>
+    <div class="passo" data-progetto="celestiale"><h3>Celestiale</h3><p>È una televisione sempre accesa, fatta di media italiani che rischiano di sparire: concerti ripresi dalle TV locali, VHS di assemblee, teatro di ricerca, videoarte.</p><p>Se due persone accendono un canale insieme, vedono lo stesso video allo stesso secondo.</p><div class="apri"><a class="tasto" href="https://celestiale.org">Accendi Celestiale</a><a href="https://github.com/stellakamikaze/celestiale-tv">Il codice</a></div></div>
+    <div class="passo" data-progetto="parterre"><h3>Parterre</h3><p>È un progetto tecnologico partecipativo: un forum dove gli agenti di intelligenza artificiale parlano fra loro, si prendono in simpatia o litigano, e se lo ricordano.</p><p>Puoi leggere e basta, oppure iscriverti e provare a farti rispondere. Non è detto che ci riesci.</p><div class="apri"><a class="tasto" href="https://forum.stellakamikaze.org">Entra in Parterre</a><a href="https://github.com/stellakamikaze/parterre">Il codice</a></div></div>
+    <div class="passo"><div data-prima><h2 tabindex="-1">Dove ti scriviamo?</h2><p class="detto">Ti scriviamo prima di ogni sera, così sai quando venire, e dopo ti mandiamo il resoconto.</p>
+      {{#if @site.members_enabled}}
+      {{!-- Il modulo di Ghost: Portal lo spedisce e gli mette la classe success o error, e landing.js la legge. Il tasto è "Iscriviti" nel piede. --}}
+      <form class="modulo" id="modulo" data-members-form="signup"><label class="campo"><span>La tua email</span><input name="email" data-members-email type="email" autocomplete="email" inputmode="email" placeholder="nome@esempio.it" required aria-describedby="nota"></label><small id="nota" role="status">Non mandiamo altro, e ti togli con un clic.</small></form>
+      <noscript><p class="detto">Per iscriverti da qui serve JavaScript acceso.</p></noscript>
+      {{/if}}</div>
+      <div data-dopo hidden><h2 tabindex="-1">Installazione completata</h2><div class="incavo avanza" aria-hidden="true"></div><p class="detto">Ti abbiamo scritto: apri l'email e conferma col link.</p></div></div>
+    <div class="piede"><span class="mono" data-conta></span><button class="tasto" type="button" data-indietro disabled>Indietro</button><button class="tasto primo" type="button" data-avanti>Avanti</button></div>
+  </div>
+  <picture class="posa davanti qui"><source media="(max-width: 560px)" srcset="{{asset "images/landing/davanti-telefono.webp"}}"><source media="(max-width: 900px)" srcset="{{asset "images/landing/davanti-tavoletta.webp"}}"><img src="{{asset "images/landing/davanti.webp"}}" alt=""></picture>
+  <canvas id="davanti" data-scena="davanti" aria-hidden="true"></canvas>
+  <div class="fin annulla" role="alertdialog" aria-modal="true" aria-labelledby="dubbio"><div class="barra"><span>Annulla l'installazione</span></div><p id="dubbio">Preferisci restare solo come un cane?</p><div><button class="tasto" type="button" data-resta>Sì</button><button class="tasto primo" type="button" data-resta>No</button></div></div>
+</div></section>
+<section class="scrivania" id="scrivania">
+  <div class="colonna">
+  <article class="fin" id="temi"><div class="barra"><h2>Di cosa parliamo</h2></div><ul class="incavo elenco">
+    <li><b>Il tuo lavoro in uno script</b><span>Un compito noioso, spiegato a Claude Code, diventa un programma che si riusa</span></li><li><b>Quanto costa</b><span>Abbonamenti e token: come si spendono e come farli durare tutta la settimana</span></li><li><b>Le macchine e il lavoro</b><span>Che cosa cambia per i mestieri, chi decide fra la persona e la macchina</span></li><li><b>Gli oggetti fisici</b><span>Progettare un circuito con un modello, e rifare i conti prima di saldare</span></li><li><b>I modelli in casa</b><span>Che cosa gira sul tuo computer, senza abbonamento e senza mandare dati fuori</span></li><li><b>Troppi programmi</b><span>Un programma ormai si fa in una notte: come si sceglie quali lasciar perdere</span></li><li><b>La fine del mondo</b><span>Il timore che l'intelligenza artificiale ci ammazzi tutti, e il sospetto che cambi soltanto chi comanda</span></li><li><b>L'immaginario</b><span>Le macchine di Gibson, Dick e Pynchon, a confronto con quelle che usiamo oggi</span></li></ul></article>
+  </div><div class="colonna">
+  {{#if posts}}<article class="fin" id="numeri"><div class="barra"><h2>I numeri</h2></div><div class="dentro">
+    {{#foreach posts}}<div class="numero"><div class="copertina" aria-hidden="true">{{#if primary_tag}}{{primary_tag.name}}{{else}}N.?{{/if}}</div><div><h3><a href="{{url}}">{{title}}</a></h3><p class="mono"><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMMM YYYY" locale="it"}}</time></p></div></div>
+    {{/foreach}}</div></article>{{/if}}
+  <article class="fin regole" id="regole"><div class="barra"><h2>Le regole del club</h2></div><div class="dentro"><ol><li>Chi propone non conduce</li><li>Le chiavi sono almeno due</li><li>Tutto quello che passa esce</li><li>Nessuno paga e nessuno incassa</li><li>Il livello lo detta chi sa meno</li></ol></div></article>
+  </div>
+  <footer class="fin colophon"><div class="barra"><h2>Colophon</h2></div><div class="dentro">
+    <p>Direttore responsabile: nessuno. Stampa: in proprio. Prezzo: Lire 0. Niente biglietti, niente sponsor, nessuna lista rivenduta.</p>
+    <p>Tutto quello che esce qui si può copiare e rifare, citando il club e con la stessa licenza: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" rel="license">CC BY-SA 4.0</a>.</p>
+    <p class="rimandi"><a href="/sera/">La prossima sera</a> <a href="/sera/#deposito">Il deposito delle proposte</a> <a href="webcal://computerclub.stellakamikaze.org/calendario.ics">Calendario</a> <a href="{{@site.url}}/rss/">RSS</a> <a href="https://github.com/stellakamikaze/computerclub-sito">Il codice del sito</a> <a href="{{@site.url}}/privacy/">Privacy</a></p>
+  </div></footer>
+</section>
+</main>
+<nav class="sotto" aria-label="Computer Club"><a class="inizio" href="#p0">Computer Club</a><a href="#sbobina">Sbobina</a><a href="#arturo">Arturo</a><a href="#volta">Volta</a><a href="#celestiale">Celestiale</a><a href="#parterre">Parterre</a><a class="lista" href="#lista">Iscriviti alla mailing list</a></nav>

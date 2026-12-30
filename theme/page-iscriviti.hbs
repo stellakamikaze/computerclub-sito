@@ -1,0 +1,11 @@
+{{!< default}}
+{{!-- /iscriviti: dove porta lo sticker della Story. Una cedola grande e tre righe su cosa si riceve. --}}
+{{#post}}
+<main class="iscriviti {{post_class}}">
+    <a class="iscriviti__testata" href="{{@site.url}}"><img src="{{asset "images/testata.svg"}}" alt="Computer Club, la copertina" width="976" height="377"></a>
+    <h1 class="iscriviti__strillo">{{title}}</h1>
+    {{#if custom_excerpt}}<p class="iscriviti__sommario">{{custom_excerpt}}</p>{{/if}}
+    {{> "cedola" id="iscriviti" grande=true}}
+    {{#if html}}<div class="iscriviti__testo gh-content">{{content}}</div>{{/if}}
+</main>
+{{/post}}
