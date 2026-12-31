@@ -62,7 +62,7 @@ async function vivo(misura) {
     lenti.push(await c.js("new Promise(r => { let n = 0; const da = performance.now(), f = () => { n++; performance.now() - da < 700 ? requestAnimationFrame(f) : r(Math.round(n / 0.7)); }; requestAnimationFrame(f); })"));
     if (i < 8) await c.js("document.querySelector('[data-avanti]').click(),1");
   }
-  const manda = v => c.js(`(m => { m.value = '${v}'; document.querySelector('[data-avanti]').click(); return document.querySelector('#nota').textContent; })(document.querySelector('[name=email]'))`), esiti = [await manda("ada")];
+  const manda = v => c.js(`(m => { m.value = '${v}'; document.querySelector('[data-avanti]').click(); return document.querySelector('#nota').textContent; })(document.querySelector('#email'))`), esiti = [await manda("ada")];
   // sul sito un'email giusta farebbe partire un messaggio vero
   if (!sito) { esiti.push(await manda("ada@esempio.it")); esiti.push(await c.js("(document.querySelector('#modulo').classList.add('success'), new Promise(r => setTimeout(() => r(document.querySelector('.passo.qui h2:not([hidden] *)').textContent), 50)))")); }
   if (visti.join("") !== "123456789") { rotto = true; riga(nome, "I PASSI NON VANNO AVANTI"); }

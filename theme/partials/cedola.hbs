@@ -1,20 +1,34 @@
 {{!--
     La cedola d'iscrizione: la striscia da ritagliare delle riviste, che qui si spedisce con un tasto.
     Parametri: id (per l'etichetta), grande (true sulla pagina /iscriviti)
+    Il modulo lo spedisce Portal di Ghost, che trova il campo da data-members-email. Il campo non ha name: senza
+    JavaScript o senza Portal il browser metterebbe l'email nell'indirizzo della pagina (30/12/2026).
 --}}
 {{#if @site.members_enabled}}
 <form class="cedola{{#if grande}} cedola--grande{{/if}}" data-members-form="signup" aria-label="Iscriviti alla lista del Computer Club">
     <svg class="cedola__forbici" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg>
     <label class="cedola__etichetta" for="email-{{id}}">La tua email</label>
     <div class="cedola__riga">
-        <input class="cedola__campo" id="email-{{id}}" data-members-email name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@esempio.it" required>
+        <input class="cedola__campo" id="email-{{id}}" data-members-email type="email" autocomplete="email" inputmode="email" placeholder="nome@esempio.it" required>
         <button class="cedola__tasto" type="submit">
             <span class="cedola__testo">Iscriviti</span>
             <span class="cedola__attesa" aria-hidden="true">Un attimo</span>
         </button>
     </div>
     <p class="cedola__nota">Una email prima di ogni sera, un resoconto dopo. Niente altro, e ti togli con un clic.</p>
+    <noscript><p class="cedola__nota">Per iscriverti da qui serve JavaScript acceso.</p></noscript>
     <p class="cedola__esito cedola__esito--ok" role="status">Ti abbiamo scritto: apri l'email e conferma col link.</p>
     <p class="cedola__esito cedola__esito--no" role="alert" data-members-error></p>
 </form>
+<script>
+    // Portal ferma l'invio (preventDefault) e fa da sé. Se non è arrivato, o sta già spedendo, l'invio si ferma qui.
+    document.addEventListener("submit", e => {
+        const m = e.target;
+        if (e.defaultPrevented || !m.matches("form.cedola")) return;
+        e.preventDefault();
+        if (m.classList.contains("loading")) return;
+        m.querySelector("[data-members-error]").textContent = "L'iscrizione non è partita. Riprova fra qualche minuto.";
+        m.classList.add("error");
+    });
+</script>
 {{/if}}
